@@ -779,7 +779,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 803734390}
-  m_LocalRotation: {x: -0.06065583, y: 0.8159547, z: -0.08709055, w: -0.5682906}
+  m_LocalRotation: {x: -0.06065582, y: 0.8159547, z: -0.08709055, w: -0.56829053}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -1363,7 +1363,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 9e327224b104b884b8c04a5c6fab230f, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 461413943bab6ef40aa2a33f18380180, type: 3}
   m_Bones:
   - {fileID: 135058619}
   - {fileID: 854936223}
