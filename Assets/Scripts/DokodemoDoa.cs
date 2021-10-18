@@ -15,7 +15,8 @@ public class DokodemoDoa : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            doorAnim.SetBool("isOpen", true);
+            CancelInvoke();
+            doorAnim.SetTrigger("Open");
         }
     }
 
@@ -23,7 +24,12 @@ public class DokodemoDoa : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            doorAnim.SetBool("isOpen", false);
+            Invoke("CloseDoor", 2f);
         }
+    }
+
+    private void CloseDoor()
+    {
+        doorAnim.SetTrigger("Close");
     }
 }
