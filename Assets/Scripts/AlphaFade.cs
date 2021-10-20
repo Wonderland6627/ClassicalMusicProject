@@ -36,4 +36,9 @@ public class AlphaFade : MonoBehaviour
             yield return sec;
         }
     }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 }
