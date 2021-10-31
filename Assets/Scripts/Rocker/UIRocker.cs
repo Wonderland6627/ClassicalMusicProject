@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 public class UIRocker : MonoBehaviour
     , IDragHandler, IEndDragHandler
@@ -13,9 +12,30 @@ public class UIRocker : MonoBehaviour
 
     public float rockerRadius;
 
+    public bool isControl;
+
+    public Vector3 resultDir;
+    public delegate void OnRockerMoveDelegate(Vector3 dir);
+    public event OnRockerMoveDelegate OnRockerMoveHandler;
+
     private void Start()
     {
         rockerRadius = (rockerBG.rect.width - rockerRect.rect.width) / 2;
+        resultDir = Vector3.zero;
+        isControl = false;
+    }
+
+    private void Update()
+    {
+        if (!isControl)
+        {
+            return;
+        }
+
+        if (OnRockerMoveHandler != null)
+        {
+            OnRockerMoveHandler.Invoke(resultDir);
+        }
     }
 
     private bool IsInBGRange(Vector2 mousePos)
@@ -30,25 +50,31 @@ public class UIRocker : MonoBehaviour
     public void OnDrag(PointerEventData eventData)
     {
         Vector3 mousePos = eventData.position;
+        Vector3 insideDir = mousePos - rockerBG.position;//bg中心与鼠标位置方向
+        Vector3 outsideDir = insideDir.normalized * rockerRadius;//达到bg边缘半径
+        isControl = true;
+
         if (IsInBGRange(mousePos))
         {
-            rockerRect.position = mousePos;
-
-            return;
+            resultDir = insideDir;
+        }
+        else
+        {
+            resultDir = outsideDir;
         }
 
-        Vector3 dir = mousePos - rockerBG.position;
-        Vector3 edgeDir = dir.normalized * rockerRadius;
-        rockerRect.localPosition = edgeDir;
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        rockerRect.localPosition = Vector2.zero;
+        rockerRect.localPosition = resultDir; 
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         rockerRect.localPosition = Vector2.zero;
+        isControl = false;
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        rockerRect.localPosition = Vector2.zero;
+        isControl = false;
     }
 }

@@ -10062,6 +10062,7 @@ MonoBehaviour:
   m_animator: {fileID: 403913314}
   m_rigidBody: {fileID: 403913313}
   m_controlMode: 1
+  rocker: {fileID: 1633454733}
 --- !u!136 &403913312
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -11789,7 +11790,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 491340621}
-  m_LocalRotation: {x: 0.10116476, y: 0.8598695, z: -0.46393245, w: 0.18750188}
+  m_LocalRotation: {x: 0.10116476, y: 0.8598694, z: -0.4639323, w: 0.18750194}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -27567,7 +27568,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 1333932449}
-  m_LocalRotation: {x: 0.09774626, y: 0.86814445, z: -0.4482568, w: 0.18930621}
+  m_LocalRotation: {x: 0.09774625, y: 0.86814445, z: -0.4482568, w: 0.1893062}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -34749,6 +34750,12 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 224148664064553046, guid: 640c568b4b970c849bf7ca344bdf1512,
     type: 2}
   m_PrefabInternal: {fileID: 660066744}
+--- !u!114 &1633454733 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114770737326580712, guid: 640c568b4b970c849bf7ca344bdf1512,
+    type: 2}
+  m_PrefabInternal: {fileID: 660066744}
+  m_Script: {fileID: 11500000, guid: 9b002fb89d8656b45ad5340736592438, type: 3}
 --- !u!1 &1637129663
 GameObject:
   m_ObjectHideFlags: 0
@@ -45138,6 +45145,7 @@ MonoBehaviour:
   m_animator: {fileID: 2117262044}
   m_rigidBody: {fileID: 2117262047}
   m_controlMode: 1
+  rocker: {fileID: 1633454733}
 --- !u!54 &2117262047
 Rigidbody:
   m_ObjectHideFlags: 0
