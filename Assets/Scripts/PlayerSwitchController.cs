@@ -11,6 +11,7 @@ public class PlayerSwitchController : MonoBehaviour
     public GameObject modernRole;   //穿越前的角色
 
     public CinemachineFreeLook freeLook;
+    public UnitCamera unitCamera;
 
     public static PlayerSwitchController Instance
     {
@@ -51,6 +52,8 @@ public class PlayerSwitchController : MonoBehaviour
         Transform lookAt = ancientRole.transform.Find("LookAt");
         freeLook.LookAt = lookAt;
 
+        unitCamera.target = ancientRole;
+
         modernRole.SetActive(false);
         ancientRole.SetActive(true);
     }
@@ -67,6 +70,8 @@ public class PlayerSwitchController : MonoBehaviour
         freeLook.Follow = modernRole.transform;
         Transform lookAt = modernRole.transform.Find("LookAt");
         freeLook.LookAt = lookAt;
+
+        ancientRole = modernRole;
 
         ancientRole.SetActive(false);
         modernRole.SetActive(true);
